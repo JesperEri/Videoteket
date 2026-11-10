@@ -1,9 +1,13 @@
 ﻿namespace Backend;
+using MySql.Data.MySqlClient;
+using Dapper;
+using System.Data;
 
 class Program
 {
     static void Main(string[] args)
     {
-        Console.WriteLine("Hello, World!");
+        string connectionString = File.ReadLines("../connectionString.txt").First();
+        using IDbConnection connection = new MySqlConnection(connectionString);
     }
 }
