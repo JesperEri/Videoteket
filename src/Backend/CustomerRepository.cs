@@ -44,5 +44,15 @@ using Dapper;
             db.Execute(query, new { Id = id, Name = name, Email = email, Phone = phoneNumber, Address = address });
         }
     }
+
+    public Customer SelectCustomerByEmail(string email)
+    {
+        using(IDbConnection db = new MySqlConnection(connectionString))
+        {
+            string query = "SELECT * FROM Customers WHERE Email = @Email";
+            var customer = db.QueryFirstOrDefault<Customer>(query, new { Email = email });
+            return customer;
+        }
+    }
 }
     
