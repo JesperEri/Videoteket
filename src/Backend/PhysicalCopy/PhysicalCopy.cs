@@ -5,17 +5,20 @@ using System.Data;
 
 class PhysicalCopy : IPhysicalCopyRepository
 {
-    public int Id{get;private set;}
+    public int? Id{get;private set;}
     public int TitleId{get;private set;}
     public int RentalCode{get;private set;}
 
-    public PhysicalCopy()
+    public PhysicalCopy(int id, int titleid, int rentalcode)
     {
-        
+        Id = id;
+        TitleId = titleid;
+        RentalCode = rentalcode;
     }
-    public void AddPhysicalCopy(MySqlConnection connection, int TitleId, int RentalCode)
+    public void AddPhysicalCopy(MySqlConnection connection)
     {
-        
+        using var sqlCommand = new MySqlCommand($"INSERT INTO PhysicalCopy(TitleId, RentalCode) VALUES('{TitleId}', '{RentalCode}')", connection);
+        sqlCommand.ExecuteNonQuery();
     }
 
     public bool IsPhysicalCopyAvailable(MySqlConnection connection)
