@@ -26,7 +26,7 @@ class PhysicalCopy : IPhysicalCopyRepository
         throw new NotImplementedException(); //Väntar på CopiesRented
     }
 
-    public void RemovePhysicalCopy(MySqlConnection connection)
+    public void RemovePhysicalCopy(MySqlConnection connection, int rentalcode)
     {
         throw new NotImplementedException();
     }
