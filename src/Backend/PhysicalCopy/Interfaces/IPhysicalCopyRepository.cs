@@ -8,6 +8,6 @@ public interface IPhysicalCopyRepository
 
     void RemovePhysicalCopy(MySqlConnection connection);
 
-    bool IsPhysicalCopyAvailable(MySqlConnection connection);
+    bool IsPhysicalCopyRegistered(MySqlConnection connection, int RentalCode);
     
 }
