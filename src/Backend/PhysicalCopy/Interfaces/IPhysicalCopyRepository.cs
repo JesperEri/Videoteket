@@ -1,11 +1,13 @@
+using MySql.Data.MySqlClient;
+
 namespace Backend;
 
 public interface IPhysicalCopyRepository
 {
-    void AddPhysicalCopy();
+    void AddPhysicalCopy(MySqlConnection connection);
 
-    void RemovePhysicalCopy();
+    void RemovePhysicalCopy(MySqlConnection connection);
 
-    bool IsPhysicalCopyAvailable();
+    bool IsPhysicalCopyAvailable(MySqlConnection connection);
     
 }
