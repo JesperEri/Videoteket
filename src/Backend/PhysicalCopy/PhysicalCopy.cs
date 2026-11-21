@@ -23,7 +23,7 @@ class PhysicalCopy : IPhysicalCopyRepository
 
     public bool IsPhysicalCopyAvailable(MySqlConnection connection)
     {
-        throw new NotImplementedException();
+        throw new NotImplementedException(); //Unsure how/if to procede until we have other logic in place, such as CopiesRented
     }
 
     public void RemovePhysicalCopy(MySqlConnection connection)
