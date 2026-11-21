@@ -8,17 +8,17 @@ class PhysicalCopy : IPhysicalCopyRepository
     public int Id{get;private set;}
     public int TitleId{get;private set;}
     public int RentalCode{get;private set;}
-    public void AddPhysicalCopy()
+    public void AddPhysicalCopy(MySqlConnection connection)
     {
         throw new NotImplementedException();
     }
 
-    public bool IsPhysicalCopyAvailable()
+    public bool IsPhysicalCopyAvailable(MySqlConnection connection)
     {
         throw new NotImplementedException();
     }
 
-    public void RemovePhysicalCopy()
+    public void RemovePhysicalCopy(MySqlConnection connection)
     {
         throw new NotImplementedException();
     }
