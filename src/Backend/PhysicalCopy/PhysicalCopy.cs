@@ -21,9 +21,9 @@ class PhysicalCopy : IPhysicalCopyRepository
         sqlCommand.ExecuteNonQuery();
     }
 
-    public bool IsPhysicalCopyRegistered(MySqlConnection connection)
+    public bool IsPhysicalCopyRegistered(MySqlConnection connection, int rentalcode)
     {
-        throw new NotImplementedException(); //Unsure how/if to procede until we have other logic in place, such as CopiesRented
+        
     }
 
     public void RemovePhysicalCopy(MySqlConnection connection)
