@@ -13,9 +13,9 @@ class PhysicalCopy : IPhysicalCopyRepository
     {
         
     }
-    public void AddPhysicalCopy(MySqlConnection connection)
+    public void AddPhysicalCopy(MySqlConnection connection, int TitleId, int RentalCode)
     {
-
+        
     }
 
     public bool IsPhysicalCopyAvailable(MySqlConnection connection)
