@@ -28,6 +28,7 @@ class PhysicalCopy : IPhysicalCopyRepository
 
     public void RemovePhysicalCopy(MySqlConnection connection, int rentalcode)
     {
-        throw new NotImplementedException();
+        using var sqlCommand = new MySqlCommand($"DELETE FROM PhysicalCopy WHERE RentalCode = {rentalcode})", connection);
+        sqlCommand.ExecuteNonQuery();
     }
 }
