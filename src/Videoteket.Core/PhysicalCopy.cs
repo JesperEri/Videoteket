@@ -1,4 +1,4 @@
-namespace Backend;
+namespace Videoteket.Core;
 using MySql.Data.MySqlClient;
 using Dapper;
 using System.Data;
