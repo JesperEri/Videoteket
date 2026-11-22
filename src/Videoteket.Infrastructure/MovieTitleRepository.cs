@@ -27,7 +27,9 @@ public class MovieTitleRepository : IMovieTitleRepository
 
     public IEnumerable<MovieTitle> GetAll()
     {
-        throw new NotImplementedException();
+        using var connection = new MySqlConnection(_connectionString);
+        string query = "SELECT * FROM MovieTitles";
+        return connection.Query<MovieTitle>(query);
     }
 
     public bool Update(MovieTitle entity)
