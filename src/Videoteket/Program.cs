@@ -1,13 +1,13 @@
 ﻿namespace Videoteket;
-using MySql.Data.MySqlClient;
-using Dapper;
-using System.Data;
+using Backend;
 
 class Program
 {
     static void Main(string[] args)
     {
         string connectionString = File.ReadLines("../connectionString.txt").First();
-        using IDbConnection connection = new MySqlConnection(connectionString);
+        ICustomerRepository customerRepository = new CustomerRepository(connectionString);
+        CustomerUI customerUI = new CustomerUI(customerRepository);
+        customerUI.ShowMenu();
     }
 }
