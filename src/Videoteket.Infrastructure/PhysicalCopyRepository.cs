@@ -55,13 +55,25 @@ public class PhysicalCopyRepository : IPhysicalCopyRepository
         }
     }
 
-    public bool IsPhysicalCopyAvailable(int rentalcode)
+    public bool IsPhysicalCopyAvailable(int titleId)
     {
         using (IDbConnection dbConnection = new MySqlConnection(_connectionString))
         {
             string executeQuery = """
-            SELECT CopiesRented.RentalCodeId, PhysicalCopy.RentalCode
+            SELECT 
+            pc.RentalCode,
+            mt.Title
+            FROM PhysicalCopy pc
+            JOIN MovieTitles mt ON pc.TitleId = mt.Id
+            WHERE pc.TitleId = @titleId
+            AND pc.RentalCode NOT IN (
+            SELECT CopiesRented.RentalCodeId 
+            FROM CopiesRented 
+            WHERE ActualReturnDate IS NULL
+            );
             """;
+            int rowsAffected = dbConnection.Execute(executeQuery, titleId);
+            return rowsAffected > 0;
         }
     }
 
