@@ -1,6 +1,4 @@
-using MySql.Data.MySqlClient;
-
-namespace Backend;
+namespace Videoteket.Core;
 
 public interface IPhysicalCopyRepository : IRepository<PhysicalCopy>
 {
