@@ -47,7 +47,12 @@ public class PhysicalCopyRepository : IPhysicalCopyRepository
 
     public PhysicalCopy? GetById(int id)
     {
-        throw new NotImplementedException();
+        using (IDbConnection db = new MySqlConnection(_connectionString))
+        {
+            string executeQuery = "SELECT * FROM PhysicalCopy WHERE Id = @Id";
+            var physicalcopy = db.QueryFirstOrDefault<PhysicalCopy>(executeQuery, new {Id = id});
+            return physicalcopy;
+        }
     }
 
     public bool IsPhysicalCopyRegistered(int rentalcode)
