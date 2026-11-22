@@ -37,7 +37,12 @@ public class PhysicalCopyRepository : IPhysicalCopyRepository
 
     public IEnumerable<PhysicalCopy> GetAll()
     {
-        throw new NotImplementedException();
+        using (IDbConnection db = new MySqlConnection(_connectionString))
+        {
+            string executeQuery = "SELECT * FROM PhysicalCopy";
+            var physicalcopies = db.Query<PhysicalCopy>(executeQuery);
+            return physicalcopies;
+        }
     }
 
     public PhysicalCopy? GetById(int id)
