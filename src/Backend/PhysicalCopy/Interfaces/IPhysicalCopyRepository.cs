@@ -4,10 +4,10 @@ namespace Backend;
 
 public interface IPhysicalCopyRepository
 {
-    void AddPhysicalCopy(MySqlConnection connection);
+    void AddPhysicalCopy();
 
-    void RemovePhysicalCopy(MySqlConnection connection, int rentalcode);
+    void RemovePhysicalCopy(int rentalcode);
 
-    bool IsPhysicalCopyRegistered(MySqlConnection connection, int rentalcode);
+    bool IsPhysicalCopyRegistered(int rentalcode);
     
 }
