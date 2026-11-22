@@ -25,9 +25,14 @@ public class PhysicalCopyRepository : IPhysicalCopyRepository
         
     }
 
-    public bool Delete(PhysicalCopy entity)
+    public bool Delete(PhysicalCopy physicalCopy)
     {
-        throw new NotImplementedException();
+        using (IDbConnection dbConnection = new MySqlConnection(_connectionString))
+        {
+            string executeQuery = "DELETE FROM PhysicalCopy WHERE Id = @Id";
+            int rowsAffected = dbConnection.Execute(executeQuery, physicalCopy);
+            return rowsAffected > 0;
+        }
     }
 
     public IEnumerable<PhysicalCopy> GetAll()
