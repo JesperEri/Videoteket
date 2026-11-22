@@ -55,9 +55,14 @@ public class PhysicalCopyRepository : IPhysicalCopyRepository
         }
     }
 
-    public bool IsPhysicalCopyRegistered(int rentalcode)
+    public bool IsPhysicalCopyAvailable(int rentalcode)
     {
-        using (IDbConnection )
+        using (IDbConnection dbConnection = new MySqlConnection(_connectionString))
+        {
+            string executeQuery = """
+            SELECT CopiesRented.RentalCodeId, PhysicalCopy.RentalCode
+            """;
+        }
     }
 
     public bool Update(PhysicalCopy physicalCopy)
