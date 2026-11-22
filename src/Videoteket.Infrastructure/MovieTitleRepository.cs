@@ -20,7 +20,9 @@ public class MovieTitleRepository : IMovieTitleRepository
 
     public MovieTitle? GetById(int id)
     {
-        throw new NotImplementedException();
+        using var connection = new MySqlConnection(_connectionString);
+        string query = "SELECT * FROM MovieTitles WHERE Id = @Id";
+        return connection.QuerySingleOrDefault<MovieTitle>(query, new { Id = id });
     }
 
     public IEnumerable<MovieTitle> GetAll()
