@@ -10,6 +10,6 @@ public class CopiesRented : ICopiesRentedRepository
 
     public CopiesRented()
     {
-        
+        //Vi lägger till vad jag var på väg att göra här i Infrastructure istället
     }
 }
