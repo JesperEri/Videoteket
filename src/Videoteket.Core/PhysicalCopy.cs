@@ -2,13 +2,12 @@ namespace Videoteket.Core;
 
 using System.Data;
 
-class PhysicalCopy : IPhysicalCopyRepository
+public class PhysicalCopy
 {
-    public int? Id{get;private set;}
-    public int TitleId{get;private set;}
-    public int RentalCode{get;private set;}
-    private readonly string _connectionString;
-
+    public int? Id{get;set;}
+    public int TitleId{get;set;}
+    public int RentalCode{get;set;}
+/*
     public PhysicalCopy(int id, int titleid, int rentalcode, string _connectionString)
     {
         Id = id;
@@ -46,4 +45,5 @@ class PhysicalCopy : IPhysicalCopyRepository
         //using var sqlCommand = new MySqlCommand($"DELETE FROM PhysicalCopy WHERE RentalCode = {rentalcode})", connection);
         //sqlCommand.ExecuteNonQuery();
     }
+    */
 }
