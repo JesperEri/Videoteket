@@ -10,4 +10,31 @@ public class MovieTitleRepository : IMovieTitleRepository
     {
         _connectionString = connectionString;
     }
+
+    public int Add(MovieTitle entity)
+    {
+        using var connection = new MySqlConnection(_connectionString);
+        string query = "INSERT INTO MovieTitles (Name, IsNew) VALUES (@Name, @IsNew); SELECT LAST_INSERT_ID();";
+        return connection.ExecuteScalar<int>(query, entity);
+    }
+
+    public MovieTitle? GetById(int id)
+    {
+        throw new NotImplementedException();
+    }
+
+    public IEnumerable<MovieTitle> GetAll()
+    {
+        throw new NotImplementedException();
+    }
+
+    public bool Update(MovieTitle entity)
+    {
+        throw new NotImplementedException();
+    }
+
+    public bool Delete(MovieTitle entity)
+    {
+        throw new NotImplementedException();
+    }
 }
