@@ -60,8 +60,13 @@ public class PhysicalCopyRepository : IPhysicalCopyRepository
         throw new NotImplementedException();
     }
 
-    public bool Update(PhysicalCopy entity)
+    public bool Update(PhysicalCopy physicalCopy)
     {
-        throw new NotImplementedException();
+        using (IDbConnection db = new MySqlConnection(_connectionString))
+        {
+            string executeQuery = "UPDATE PhysicalCopy SET TitleId = @TitleId, RentalCode = @RentalCode WHERE Id = @Id";
+            int rowsAffected = db.Execute(executeQuery, physicalCopy);
+            return rowsAffected > 0;
+        }
     }
 }
