@@ -10,4 +10,9 @@
     <ProjectReference Include="..\Videoteket.Core\Videoteket.Core.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Dapper" Version="2.1.100" />
+    <PackageReference Include="MySql.Data" Version="26.10.0" />
+  </ItemGroup>
+
 </Project>
