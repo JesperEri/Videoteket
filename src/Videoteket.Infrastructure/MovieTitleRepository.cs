@@ -42,6 +42,9 @@ public class MovieTitleRepository : IMovieTitleRepository
 
     public bool Delete(MovieTitle entity)
     {
-        throw new NotImplementedException();
+        using var connection = new MySqlConnection(_connectionString);
+        string query = "DELETE FROM MovieTitles WHERE Id = @Id";
+        int rowsAffected = connection.Execute(query, new { Id = entity.Id });
+        return rowsAffected > 0;
     }
 }
