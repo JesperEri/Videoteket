@@ -2,7 +2,7 @@ namespace Videoteket.Infrastructure;
 using MySql.Data.MySqlClient;
 using Dapper;
 using Videoteket.Core;
-
+using System.Data;
 
 public class CustomerRepository : ICustomerRepository
 {
