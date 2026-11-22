@@ -13,7 +13,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Backend\Backend.csproj" />
+    <ProjectReference Include="..\Videoteket.Core\Videoteket.Core.csproj" />
+    <ProjectReference Include="..\Videoteket.Infrastructure\Videoteket.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>
