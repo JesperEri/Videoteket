@@ -12,6 +12,17 @@ public class PhysicalCopyRepository : IPhysicalCopyRepository
         _connectionString = connectionString;
     }
 
-
+    public int Add(PhysicalCopy physicalCopy)
+    {
+        using (IDbConnection dbConnection = new MySqlConnection(_connectionString))
+        {
+            string executeQuery = """
+            INSERT INTO PhysicalCopy(TitleId, RentalCode) VALUES('@TitleId', '@RentalCode';
+            SELECT LAST_INSERT_ID();
+            """;
+            return dbConnection.ExecuteScalar<int>(executeQuery, physicalCopy);
+        }
+        
+    }
 
 }
