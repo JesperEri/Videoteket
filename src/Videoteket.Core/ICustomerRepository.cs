@@ -1,4 +1,4 @@
-namespace Backend;
+namespace Videoteket.Core;
 
 public interface ICustomerRepository : IRepository<Customer>
 {
