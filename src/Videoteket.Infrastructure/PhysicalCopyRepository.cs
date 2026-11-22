@@ -25,4 +25,28 @@ public class PhysicalCopyRepository : IPhysicalCopyRepository
         
     }
 
+    public bool Delete(PhysicalCopy entity)
+    {
+        throw new NotImplementedException();
+    }
+
+    public IEnumerable<PhysicalCopy> GetAll()
+    {
+        throw new NotImplementedException();
+    }
+
+    public PhysicalCopy? GetById(int id)
+    {
+        throw new NotImplementedException();
+    }
+
+    public bool IsPhysicalCopyRegistered(int rentalcode)
+    {
+        throw new NotImplementedException();
+    }
+
+    public bool Update(PhysicalCopy entity)
+    {
+        throw new NotImplementedException();
+    }
 }
