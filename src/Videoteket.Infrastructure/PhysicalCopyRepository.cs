@@ -37,35 +37,35 @@ public class PhysicalCopyRepository : IPhysicalCopyRepository
 
     public IEnumerable<PhysicalCopy> GetAll()
     {
-        using (IDbConnection db = new MySqlConnection(_connectionString))
+        using (IDbConnection dbConnection = new MySqlConnection(_connectionString))
         {
             string executeQuery = "SELECT * FROM PhysicalCopy";
-            var physicalcopies = db.Query<PhysicalCopy>(executeQuery);
+            var physicalcopies = dbConnection.Query<PhysicalCopy>(executeQuery);
             return physicalcopies;
         }
     }
 
     public PhysicalCopy? GetById(int id)
     {
-        using (IDbConnection db = new MySqlConnection(_connectionString))
+        using (IDbConnection dbConnection = new MySqlConnection(_connectionString))
         {
             string executeQuery = "SELECT * FROM PhysicalCopy WHERE Id = @Id";
-            var physicalcopy = db.QueryFirstOrDefault<PhysicalCopy>(executeQuery, new {Id = id});
+            var physicalcopy = dbConnection.QueryFirstOrDefault<PhysicalCopy>(executeQuery, new {Id = id});
             return physicalcopy;
         }
     }
 
     public bool IsPhysicalCopyRegistered(int rentalcode)
     {
-        throw new NotImplementedException();
+        using (IDbConnection )
     }
 
     public bool Update(PhysicalCopy physicalCopy)
     {
-        using (IDbConnection db = new MySqlConnection(_connectionString))
+        using (IDbConnection dbConnection = new MySqlConnection(_connectionString))
         {
             string executeQuery = "UPDATE PhysicalCopy SET TitleId = @TitleId, RentalCode = @RentalCode WHERE Id = @Id";
-            int rowsAffected = db.Execute(executeQuery, physicalCopy);
+            int rowsAffected = dbConnection.Execute(executeQuery, physicalCopy);
             return rowsAffected > 0;
         }
     }
