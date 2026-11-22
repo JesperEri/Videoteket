@@ -34,7 +34,10 @@ public class MovieTitleRepository : IMovieTitleRepository
 
     public bool Update(MovieTitle entity)
     {
-        throw new NotImplementedException();
+        using var connection = new MySqlConnection(_connectionString);
+        string query = "UPDATE MovieTitles SET Name = @Name, IsNew = @IsNew WHERE Id = @Id";
+        int rowsAffected = connection.Execute(query, entity);
+        return rowsAffected > 0;
     }
 
     public bool Delete(MovieTitle entity)
