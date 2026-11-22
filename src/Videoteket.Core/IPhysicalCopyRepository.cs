@@ -2,7 +2,7 @@ using MySql.Data.MySqlClient;
 
 namespace Backend;
 
-public interface IPhysicalCopyRepository
+public interface IPhysicalCopyRepository : IRepository<PhysicalCopy>
 {
     void AddPhysicalCopy();
 
